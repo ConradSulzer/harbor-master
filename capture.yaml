@@ -1,0 +1,70 @@
+esphome:
+  name: harbor-breeze-capture
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+# Log pulse timings over the CP2102 USB serial connection.
+logger:
+  baud_rate: 115200
+  level: DEBUG
+
+spi:
+  clk_pin: GPIO18
+  mosi_pin: GPIO23
+  miso_pin: GPIO19
+
+cc1101:
+  cs_pin: GPIO27
+  # Let the radio driver release GDO0 while listening.
+  gdo0_pin:
+    number: GPIO25
+    allow_other_uses: true
+  frequency: 303.9MHz
+  modulation_type: ASK/OOK
+
+# GDO2 carries received data.
+remote_receiver:
+  pin: GPIO26
+  dump: raw
+  filter: 50us
+  idle: 10ms
+
+remote_transmitter:
+  non_blocking: true
+  pin:
+    number: GPIO25
+    allow_other_uses: true
+  carrier_duty_percent: 100%
+  on_transmit:
+    - cc1101.begin_tx
+  on_complete:
+    - cc1101.begin_rx
+    - logger.log: "LIGHT burst complete. Switched back to receive mode."
+
+binary_sensor:
+  - platform: gpio
+    id: boot_button
+    use_interrupt: false
+    pin:
+      number: GPIO0
+      inverted: true
+      mode: INPUT_PULLUP
+    filters:
+      - delayed_on_off: 25ms
+    on_press:
+      - logger.log: "BOOT pressed. Sending fan 1 LIGHT (0xF01)."
+      # Initial pulse, then 1111 0000 0001, MSB first. One unit is 327 us.
+      # A 1 is short low, long high. A 0 is long low, short high.
+      - remote_transmitter.transmit_raw:
+          code: [
+            327,
+            -327, 654, -327, 654, -327, 654, -327, 654,
+            -654, 327, -654, 327, -654, 327, -654, 327,
+            -654, 327, -654, 327, -654, 327, -327, 654
+          ]
+          repeat:
+            times: 12
+            wait_time: 11440us
