@@ -1,0 +1,14 @@
+packages:
+  - !include common/controller.yaml
+
+  - !include
+    file: common/fan.yaml
+    vars:
+      fan_name: Living Room Fan
+      dip_switches: "1110"
+
+  - !include
+    file: common/fan.yaml
+    vars:
+      fan_name: Office Fan
+      dip_switches: "1111"

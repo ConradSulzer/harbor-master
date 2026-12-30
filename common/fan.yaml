@@ -1,0 +1,41 @@
+# One leading bit, four DIP switches, seven command bits.
+# Validate the address before converting it, including leading zeroes.
+button:
+  - platform: template
+    id: >-
+      ${'light_' ~ dip_switches if dip_switches is string and len(dip_switches) == 4
+      and dip_switches | replace('0', '') | replace('1', '') == '' else 'Invalid DIP switches - use four bits like 0101'}
+    name: "${fan_name} Light Toggle"
+    on_press:
+      - script.execute:
+          id: send_frame
+          address: &address ${dip_switches | int(base=2)}
+          command: 0x01
+  - platform: template
+    name: "${fan_name} Off"
+    on_press:
+      - script.execute:
+          id: send_frame
+          address: *address
+          command: 0x02
+  - platform: template
+    name: "${fan_name} Low"
+    on_press:
+      - script.execute:
+          id: send_frame
+          address: *address
+          command: 0x08
+  - platform: template
+    name: "${fan_name} Medium"
+    on_press:
+      - script.execute:
+          id: send_frame
+          address: *address
+          command: 0x10
+  - platform: template
+    name: "${fan_name} High"
+    on_press:
+      - script.execute:
+          id: send_frame
+          address: *address
+          command: 0x20
