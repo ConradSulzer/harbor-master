@@ -1,10 +1,12 @@
 # Harbor Master
 
-## Overview
+### Home Assistant control for Harbor Breeze ceiling fans
 
-Harbor Master works with Harbor Breeze and similar ceiling fans that use the FAN53T remote. With ESPHome and Home Assistant, you can control multiple fans from a single ESP32 and CC1101. Each fan gets five buttons for Light Toggle, Off, Low, Medium and High. Off stops the fan motor. The light is toggled on/off.
+Harbor Master lets you control your Harbor Breeze ceiling fans and lights from Home Assistant while keeping your existing fans, receivers and handheld remotes.
 
-Harbor Master uses a CC1101 radio to transmit the same 303.9 MHz ASK/OOK signals as the original FAN53T remote. Because the fan's receiver does not transmit its state back to the controller, commands are sent without confirmation.
+Harbor Master uses ESPHome, an ESP32 and a CC1101 RF transceiver to reproduce the 303.9 MHz ASK/OOK signals sent by FAN53T (FAN-53T) remotes. One controller can address up to 16 fans independently when each fan has a unique DIP switch setting.
+
+Each fan has five buttons in Home Assistant. **Low**, **Medium** and **High** set the speed, **Off** stops the motor, and **Light Toggle** switches the light on or off. The fan receiver sends no confirmation, so Home Assistant can’t tell whether a command reached the fan.
 
 ## Hardware requirements
 
@@ -40,16 +42,18 @@ Choose either method. Both give you the same project files.
 
 ### Option 1 — Download ZIP
 
-1. On the Harbor Master GitHub page, click **Code** and select **Download ZIP**.
+1. [Download Harbor Master as a ZIP file](https://github.com/ConradSulzer/harbor-master/archive/refs/heads/main.zip).
 2. Extract the ZIP file.
-3. Open a terminal in the extracted folder, usually `harbor-master-main`.
+3. Open a terminal in the extracted `harbor-master-main` folder.
 
 ### Option 2 — Clone with Git
 
-1. On the Harbor Master GitHub page, click **Code**, select **HTTPS** and copy the repository URL.
-2. Open a terminal in the folder where you want to keep the project.
-3. Type `git clone` followed by a space and the URL you copied, then press Enter.
-4. Run `cd harbor-master` to enter the project folder.
+Open a terminal in the folder where you want to keep the project and run these commands.
+
+```sh
+git clone https://github.com/ConradSulzer/harbor-master.git
+cd harbor-master
+```
 
 ## Create your configuration files
 
