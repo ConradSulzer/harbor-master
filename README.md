@@ -1,12 +1,48 @@
 # Harbor Master
 
-### Home Assistant control for Harbor Breeze ceiling fans
-
-Harbor Master lets you control your Harbor Breeze ceiling fans and lights from Home Assistant while keeping your existing fans, receivers and handheld remotes.
-
-Harbor Master uses ESPHome, an ESP32 and a CC1101 RF transceiver to reproduce the 303.9 MHz ASK/OOK signals sent by FAN53T (FAN-53T) remotes. One controller can address up to 16 fans independently when each fan has a unique DIP switch setting.
+Control Harbor Breeze and other compatible ceiling fans and lights from Home Assistant using ESPHome, an ESP32 and a CC1101 RF transceiver. Harbor Master reproduces the 303.9 MHz ASK/OOK commands used by FAN53T (FAN-53T), FAN-11T and compatible remotes. You can keep using your existing receiver and handheld remote.
 
 Each fan has five buttons in Home Assistant. **Low**, **Medium** and **High** set the speed, **Off** stops the motor, and **Light Toggle** switches the light on or off. The fan receiver sends no confirmation, so Home Assistant can’t tell whether a command reached the fan.
+
+## Compatibility
+
+Harbor Master is designed for ceiling fans that use four DIP switches to set the remote address. One controller can address up to 16 fans independently when each fan has a unique DIP switch setting.
+
+Select models from the following brands use compatible receivers.
+
+- Harbor Breeze
+- Hampton Bay
+- Allen + Roth
+- Litex
+- Honeywell
+
+Check the label on the back of your existing remote for its model number or FCC ID. Visually identical remotes may operate on different frequencies or use different protocols.
+
+### Known working remotes
+
+| Model | FCC ID |
+| --- | --- |
+| FAN-11T | [L3HFAN11T](https://fccid.io/L3HFAN11T) |
+| SS-T03 | [2AYA8SST03](https://fccid.io/2AYA8SST03) |
+
+### Expected compatible remotes
+
+| Model | FCC ID |
+| --- | --- |
+| FAN-53T | [2AAZPFAN53T / 2AAZPFAN-53T](https://fccid.io/2AAZPFAN-53T) |
+| UC7030T | [CHQ7030T](https://fccid.io/CHQ7030T) |
+| FAN-35T | [L3HFAN35T](https://fccid.io/L3HFAN35T) |
+| FAN-35T1 | [L3HFAN35T1](https://fccid.io/L3HFAN35T1) |
+| FAN-35TI | [2AAZPFAN35TI](https://fccid.io/2AAZPFAN35TI) |
+| 2010FANHD | [L3H2010FANHD](https://fccid.io/L3H2010FANHD) |
+| 2014FANHD | [L3H2014FANHD](https://fccid.io/L3H2014FANHD) |
+
+### Expected compatible receivers
+
+- FAN28R
+- FAN18R
+
+If you've successfully used Harbor Master with another remote or receiver, please [open a GitHub issue](https://github.com/ConradSulzer/harbor-master/issues/new) so we can expand the compatibility list.
 
 ## Hardware requirements
 
