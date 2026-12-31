@@ -1,6 +1,11 @@
 esphome:
   name: harbor-master
   friendly_name: Harbor Master
+  # The CC1101 driver starts in receive mode during setup.
+  on_boot:
+    priority: 500
+    then:
+      - cc1101.set_idle
 
 wifi:
   ssid: !secret wifi_ssid
@@ -15,7 +20,6 @@ esp32:
   framework:
     type: esp-idf
 
-# Log pulse timings over the CP2102 USB serial connection.
 logger:
   baud_rate: 115200
   level: DEBUG
@@ -27,19 +31,11 @@ spi:
 
 cc1101:
   cs_pin: GPIO27
-  # Let the radio driver release GDO0 while listening.
   gdo0_pin:
     number: GPIO25
     allow_other_uses: true
   frequency: 303.9MHz
   modulation_type: ASK/OOK
-
-# GDO2 carries received data.
-remote_receiver:
-  pin: GPIO26
-  dump: raw
-  filter: 50us
-  idle: 10ms
 
 remote_transmitter:
   non_blocking: true
@@ -50,8 +46,7 @@ remote_transmitter:
   on_transmit:
     - cc1101.begin_tx
   on_complete:
-    - cc1101.begin_rx
-    - logger.log: "RF burst finished. Returning to receive mode."
+    - cc1101.set_idle
 
 script:
   - id: send_frame
